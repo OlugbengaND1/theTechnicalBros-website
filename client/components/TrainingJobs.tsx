@@ -1,80 +1,98 @@
-import { motion } from 'framer-motion';
-import { 
-  Calendar, 
-  Users, 
-  BookOpen, 
+import { motion } from "framer-motion";
+import {
+  Calendar,
+  Users,
+  BookOpen,
   Briefcase,
   ChevronRight,
   Clock,
   MapPin,
-  Star
-} from 'lucide-react';
+  Star,
+} from "lucide-react";
 
 const TrainingJobs = () => {
   const upcomingEvents = [
     {
       id: 1,
-      title: 'AI for Business: Practical Applications',
-      date: 'March 15, 2024',
-      time: '2:00 PM - 4:00 PM',
-      type: 'Webinar',
+      title: "AI for Business: Practical Applications",
+      date: "March 15, 2024",
+      time: "2:00 PM - 4:00 PM",
+      type: "Webinar",
       attendees: 245,
       rating: 4.9,
-      description: 'Learn how to implement AI solutions in your business processes.'
+      description:
+        "Learn how to implement AI solutions in your business processes.",
     },
     {
       id: 2,
-      title: 'Modern Web Development Bootcamp',
-      date: 'March 22, 2024',
-      time: '10:00 AM - 6:00 PM',
-      type: 'Workshop',
+      title: "Modern Web Development Bootcamp",
+      date: "March 22, 2024",
+      time: "10:00 AM - 6:00 PM",
+      type: "Workshop",
       attendees: 50,
       rating: 4.8,
-      description: 'Intensive hands-on workshop covering React, TypeScript, and modern tools.'
+      description:
+        "Intensive hands-on workshop covering React, TypeScript, and modern tools.",
     },
     {
       id: 3,
-      title: 'Digital Marketing Mastery Conference',
-      date: 'April 5, 2024',
-      time: '9:00 AM - 5:00 PM',
-      type: 'Conference',
+      title: "Digital Marketing Mastery Conference",
+      date: "April 5, 2024",
+      time: "9:00 AM - 5:00 PM",
+      type: "Conference",
       attendees: 500,
       rating: 4.9,
-      description: 'Annual conference featuring industry leaders and latest marketing trends.'
-    }
+      description:
+        "Annual conference featuring industry leaders and latest marketing trends.",
+    },
   ];
 
   const jobPositions = [
     {
       id: 1,
-      title: 'Frontend Developer Trainee',
-      department: 'Development',
-      location: 'Remote',
-      type: 'Trainee Program',
-      duration: '6 months',
-      description: 'Learn React, TypeScript, and modern frontend development practices.',
-      requirements: ['Basic JavaScript knowledge', 'Eagerness to learn', 'Problem-solving skills']
+      title: "Frontend Developer Trainee",
+      department: "Development",
+      location: "Remote",
+      type: "Trainee Program",
+      duration: "6 months",
+      description:
+        "Learn React, TypeScript, and modern frontend development practices.",
+      requirements: [
+        "Basic JavaScript knowledge",
+        "Eagerness to learn",
+        "Problem-solving skills",
+      ],
     },
     {
       id: 2,
-      title: 'AI/ML Engineer Intern',
-      department: 'AI/ML',
-      location: 'Lagos, Nigeria',
-      type: 'Internship',
-      duration: '3-6 months',
-      description: 'Work on cutting-edge AI projects and learn machine learning fundamentals.',
-      requirements: ['Python knowledge', 'Math/Statistics background', 'Research mindset']
+      title: "AI/ML Engineer Intern",
+      department: "AI/ML",
+      location: "Lagos, Nigeria",
+      type: "Internship",
+      duration: "3-6 months",
+      description:
+        "Work on cutting-edge AI projects and learn machine learning fundamentals.",
+      requirements: [
+        "Python knowledge",
+        "Math/Statistics background",
+        "Research mindset",
+      ],
     },
     {
       id: 3,
-      title: 'Digital Marketing Associate',
-      department: 'Marketing',
-      location: 'Hybrid',
-      type: 'Full-time',
-      duration: 'Permanent',
-      description: 'Join our marketing team to help businesses grow their online presence.',
-      requirements: ['Marketing degree/experience', 'Social media savvy', 'Creative mindset']
-    }
+      title: "Digital Marketing Associate",
+      department: "Marketing",
+      location: "Hybrid",
+      type: "Full-time",
+      duration: "Permanent",
+      description:
+        "Join our marketing team to help businesses grow their online presence.",
+      requirements: [
+        "Marketing degree/experience",
+        "Social media savvy",
+        "Creative mindset",
+      ],
+    },
   ];
 
   const containerVariants = {
@@ -82,9 +100,9 @@ const TrainingJobs = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -93,9 +111,9 @@ const TrainingJobs = () => {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6
-      }
-    }
+        duration: 0.6,
+      },
+    },
   };
 
   return (
@@ -113,8 +131,9 @@ const TrainingJobs = () => {
             <span className="text-gradient">Training</span> & Career Development
           </h2>
           <p className="text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
-            Advance your career with our professional training programs, webinars, and job opportunities. 
-            Join a community of tech professionals committed to continuous learning.
+            Advance your career with our professional training programs,
+            webinars, and job opportunities. Join a community of tech
+            professionals committed to continuous learning.
           </p>
         </motion.div>
 
@@ -146,7 +165,9 @@ const TrainingJobs = () => {
                         </span>
                         <div className="flex items-center text-yellow-400">
                           <Star className="w-4 h-4 fill-current mr-1" />
-                          <span className="text-sm font-medium">{event.rating}</span>
+                          <span className="text-sm font-medium">
+                            {event.rating}
+                          </span>
                         </div>
                       </div>
                       <h4 className="font-semibold text-lg mb-2 group-hover:text-gradient transition-all duration-300">
@@ -228,13 +249,15 @@ const TrainingJobs = () => {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className={`px-3 py-1 text-xs font-medium rounded-full ${
-                          job.type === 'Trainee Program' 
-                            ? 'bg-blue-500/10 text-blue-500' 
-                            : job.type === 'Internship'
-                            ? 'bg-green-500/10 text-green-500'
-                            : 'bg-purple-500/10 text-purple-500'
-                        }`}>
+                        <span
+                          className={`px-3 py-1 text-xs font-medium rounded-full ${
+                            job.type === "Trainee Program"
+                              ? "bg-blue-500/10 text-blue-500"
+                              : job.type === "Internship"
+                                ? "bg-green-500/10 text-green-500"
+                                : "bg-purple-500/10 text-purple-500"
+                          }`}
+                        >
                           {job.type}
                         </span>
                         <span className="px-2 py-1 text-xs bg-muted text-foreground/60 rounded">
@@ -315,8 +338,9 @@ const TrainingJobs = () => {
             Ready to <span className="text-gradient">Advance Your Career?</span>
           </h3>
           <p className="text-foreground/70 mb-6 max-w-2xl mx-auto">
-            Join our community of tech professionals and access exclusive training opportunities, 
-            networking events, and career development resources.
+            Join our community of tech professionals and access exclusive
+            training opportunities, networking events, and career development
+            resources.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.button

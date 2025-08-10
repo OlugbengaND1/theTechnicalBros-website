@@ -1,58 +1,64 @@
-import { motion } from 'framer-motion';
-import { 
-  Brain, 
-  Globe, 
-  TrendingUp, 
-  BarChart3, 
-  Zap, 
+import { motion } from "framer-motion";
+import {
+  Brain,
+  Globe,
+  TrendingUp,
+  BarChart3,
+  Zap,
   Users,
-  ArrowRight
-} from 'lucide-react';
+  ArrowRight,
+} from "lucide-react";
 
 const Services = () => {
   const services = [
     {
       icon: Brain,
-      title: 'Custom AI Solutions',
-      description: 'AI agents, automation, and intelligent systems that streamline your business processes and boost productivity.',
-      tags: ['AI', 'Automation'],
-      color: 'from-blue-500 to-indigo-600'
+      title: "Custom AI Solutions",
+      description:
+        "AI agents, automation, and intelligent systems that streamline your business processes and boost productivity.",
+      tags: ["AI", "Automation"],
+      color: "from-blue-500 to-indigo-600",
     },
     {
       icon: Globe,
-      title: 'Website Design & Development',
-      description: 'Responsive, SEO-ready websites that convert visitors into customers and grow your online presence.',
-      tags: ['Web', 'SEO'],
-      color: 'from-purple-500 to-violet-600'
+      title: "Website Design & Development",
+      description:
+        "Responsive, SEO-ready websites that convert visitors into customers and grow your online presence.",
+      tags: ["Web", "SEO"],
+      color: "from-purple-500 to-violet-600",
     },
     {
       icon: TrendingUp,
-      title: 'Digital Marketing & SEO',
-      description: 'Paid ads, content strategy, and brand development that drives traffic and increases conversions.',
-      tags: ['Marketing', 'Growth'],
-      color: 'from-pink-500 to-rose-600'
+      title: "Digital Marketing & SEO",
+      description:
+        "Paid ads, content strategy, and brand development that drives traffic and increases conversions.",
+      tags: ["Marketing", "Growth"],
+      color: "from-pink-500 to-rose-600",
     },
     {
       icon: BarChart3,
-      title: 'Data Analysis & BI',
-      description: 'Interactive dashboards and business intelligence solutions that turn your data into actionable insights.',
-      tags: ['Analytics', 'BI'],
-      color: 'from-green-500 to-emerald-600'
+      title: "Data Analysis & BI",
+      description:
+        "Interactive dashboards and business intelligence solutions that turn your data into actionable insights.",
+      tags: ["Analytics", "BI"],
+      color: "from-green-500 to-emerald-600",
     },
     {
       icon: Zap,
-      title: 'AI Tools & Productivity Apps',
-      description: 'Custom SaaS solutions and integrations that automate workflows and enhance team productivity.',
-      tags: ['SaaS', 'Tools'],
-      color: 'from-yellow-500 to-orange-600'
+      title: "AI Tools & Productivity Apps",
+      description:
+        "Custom SaaS solutions and integrations that automate workflows and enhance team productivity.",
+      tags: ["SaaS", "Tools"],
+      color: "from-yellow-500 to-orange-600",
     },
     {
       icon: Users,
-      title: 'Training & Career Development',
-      description: 'Professional webinars, conferences, and trainee programs to upskill your team in modern tech.',
-      tags: ['Training', 'Career'],
-      color: 'from-cyan-500 to-blue-600'
-    }
+      title: "Training & Career Development",
+      description:
+        "Professional webinars, conferences, and trainee programs to upskill your team in modern tech.",
+      tags: ["Training", "Career"],
+      color: "from-cyan-500 to-blue-600",
+    },
   ];
 
   const containerVariants = {
@@ -60,9 +66,9 @@ const Services = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -71,9 +77,9 @@ const Services = () => {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6
-      }
-    }
+        duration: 0.6,
+      },
+    },
   };
 
   return (
@@ -91,8 +97,9 @@ const Services = () => {
             Our <span className="text-gradient">Services</span>
           </h2>
           <p className="text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
-            From AI-powered solutions to digital marketing, we provide comprehensive services 
-            that help businesses leverage technology for growth and success.
+            From AI-powered solutions to digital marketing, we provide
+            comprehensive services that help businesses leverage technology for
+            growth and success.
           </p>
         </motion.div>
 
@@ -110,23 +117,25 @@ const Services = () => {
               <motion.div
                 key={service.title}
                 variants={itemVariants}
-                whileHover={{ 
+                whileHover={{
                   y: -8,
-                  transition: { duration: 0.3 }
+                  transition: { duration: 0.3 },
                 }}
                 className="group relative bg-card border border-border rounded-xl p-8 hover:border-brand-violet/50 transition-all duration-300 overflow-hidden"
               >
                 {/* Background gradient on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-violet/5 to-brand-magenta/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
+
                 {/* Content */}
                 <div className="relative z-10">
                   {/* Icon */}
                   <div className="mb-6 relative">
-                    <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${service.color} p-4 mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                    <div
+                      className={`w-16 h-16 rounded-lg bg-gradient-to-br ${service.color} p-4 mb-4 group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <IconComponent className="w-full h-full text-white" />
                     </div>
-                    
+
                     {/* Tags */}
                     <div className="flex gap-2">
                       {service.tags.map((tag) => (

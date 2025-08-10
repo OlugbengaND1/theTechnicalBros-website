@@ -1,31 +1,35 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Send, 
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
   CheckCircle,
   Linkedin,
   Instagram,
-  MessageCircle
-} from 'lucide-react';
+  MessageCircle,
+} from "lucide-react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-    service: 'general'
+    name: "",
+    email: "",
+    company: "",
+    message: "",
+    service: "general",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -34,10 +38,10 @@ const Contact = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
@@ -45,18 +49,18 @@ const Contact = () => {
       if (response.ok) {
         setIsSubmitted(true);
         setFormData({
-          name: '',
-          email: '',
-          company: '',
-          message: '',
-          service: 'general'
+          name: "",
+          email: "",
+          company: "",
+          message: "",
+          service: "general",
         });
       } else {
         const errorData = await response.json();
-        console.error('Contact form submission failed:', errorData);
+        console.error("Contact form submission failed:", errorData);
       }
     } catch (error) {
-      console.error('Contact form error:', error);
+      console.error("Contact form error:", error);
     } finally {
       setIsLoading(false);
     }
@@ -65,46 +69,46 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'info@thetechnicalbros.com',
-      link: 'mailto:info@thetechnicalbros.com',
-      description: 'Send us an email anytime'
+      label: "Email",
+      value: "info@thetechnicalbros.com",
+      link: "mailto:info@thetechnicalbros.com",
+      description: "Send us an email anytime",
     },
     {
       icon: Phone,
-      label: 'Phone',
-      value: '+234 903 586 6010',
-      link: 'tel:+2349035866010',
-      description: 'Call us for immediate assistance'
+      label: "Phone",
+      value: "+234 903 586 6010",
+      link: "tel:+2349035866010",
+      description: "Call us for immediate assistance",
     },
     {
       icon: MapPin,
-      label: 'Location',
-      value: 'Lagos, Nigeria',
+      label: "Location",
+      value: "Lagos, Nigeria",
       link: null,
-      description: 'We serve clients globally'
-    }
+      description: "We serve clients globally",
+    },
   ];
 
   const socialLinks = [
     {
-      name: 'LinkedIn',
+      name: "LinkedIn",
       icon: Linkedin,
-      url: 'https://linkedin.com/company/thetechnicalbros',
-      color: 'hover:text-blue-500'
+      url: "https://linkedin.com/company/thetechnicalbros",
+      color: "hover:text-blue-500",
     },
     {
-      name: 'Instagram',
+      name: "Instagram",
       icon: Instagram,
-      url: 'https://instagram.com/thetechnicalbros',
-      color: 'hover:text-pink-500'
+      url: "https://instagram.com/thetechnicalbros",
+      color: "hover:text-pink-500",
     },
     {
-      name: 'WhatsApp',
+      name: "WhatsApp",
       icon: MessageCircle,
-      url: 'https://wa.me/2349035866010',
-      color: 'hover:text-green-500'
-    }
+      url: "https://wa.me/2349035866010",
+      color: "hover:text-green-500",
+    },
   ];
 
   return (
@@ -122,8 +126,8 @@ const Contact = () => {
             Get In <span className="text-gradient">Touch</span>
           </h2>
           <p className="text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your business with cutting-edge technology? 
-            Let's discuss your project and explore how we can help you succeed.
+            Ready to transform your business with cutting-edge technology? Let's
+            discuss your project and explore how we can help you succeed.
           </p>
         </motion.div>
 
@@ -137,12 +141,15 @@ const Contact = () => {
             className="bg-card border border-border rounded-2xl p-8"
           >
             <h3 className="text-2xl font-bold mb-6">Send us a message</h3>
-            
+
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-3">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium mb-3"
+                    >
                       Full Name *
                     </label>
                     <input
@@ -157,7 +164,10 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-3">
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium mb-3"
+                    >
                       Email Address *
                     </label>
                     <input
@@ -174,7 +184,10 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium mb-3">
+                  <label
+                    htmlFor="company"
+                    className="block text-sm font-medium mb-3"
+                  >
                     Company/Organization
                   </label>
                   <input
@@ -189,7 +202,10 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="service" className="block text-sm font-medium mb-3">
+                  <label
+                    htmlFor="service"
+                    className="block text-sm font-medium mb-3"
+                  >
                     Service Interest
                   </label>
                   <select
@@ -210,7 +226,10 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-3">
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium mb-3"
+                  >
                     Message *
                   </label>
                   <textarea
@@ -253,9 +272,12 @@ const Contact = () => {
                 className="text-center py-12"
               >
                 <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold mb-4 text-green-400">Message Sent!</h3>
+                <h3 className="text-2xl font-bold mb-4 text-green-400">
+                  Message Sent!
+                </h3>
                 <p className="text-foreground/70 mb-6">
-                  Thank you for reaching out. We've received your message and will get back to you soon.
+                  Thank you for reaching out. We've received your message and
+                  will get back to you soon.
                 </p>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
@@ -278,10 +300,13 @@ const Contact = () => {
             className="space-y-8"
           >
             <div>
-              <h3 className="text-2xl font-bold mb-6">Let's start a conversation</h3>
+              <h3 className="text-2xl font-bold mb-6">
+                Let's start a conversation
+              </h3>
               <p className="text-foreground/70 leading-relaxed mb-8">
-                Whether you're looking to build a new product, improve existing systems, 
-                or explore AI opportunities, we're here to help bring your vision to life.
+                Whether you're looking to build a new product, improve existing
+                systems, or explore AI opportunities, we're here to help bring
+                your vision to life.
               </p>
             </div>
 
@@ -302,8 +327,12 @@ const Contact = () => {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold mb-1">{info.label}</h4>
-                      <p className="text-brand-violet font-medium mb-1">{info.value}</p>
-                      <p className="text-sm text-foreground/60">{info.description}</p>
+                      <p className="text-brand-violet font-medium mb-1">
+                        {info.value}
+                      </p>
+                      <p className="text-sm text-foreground/60">
+                        {info.description}
+                      </p>
                     </div>
                   </motion.div>
                 );

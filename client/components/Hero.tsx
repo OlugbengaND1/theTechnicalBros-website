@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronRight, Mail, CheckCircle } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ChevronRight, Mail, CheckCircle } from "lucide-react";
 
 const Hero = () => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -14,25 +14,25 @@ const Hero = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/email-capture', {
-        method: 'POST',
+      const response = await fetch("/api/email-capture", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           email,
-          source: 'hero'
+          source: "hero",
         }),
       });
 
       if (response.ok) {
         setIsSubmitted(true);
-        setEmail('');
+        setEmail("");
       } else {
-        console.error('Email capture failed');
+        console.error("Email capture failed");
       }
     } catch (error) {
-      console.error('Email capture error:', error);
+      console.error("Email capture error:", error);
     } finally {
       setIsLoading(false);
     }
@@ -67,8 +67,14 @@ const Hero = () => {
 
         {/* Gradient overlays */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-indigo/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-magenta/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-violet/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+        <div
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-magenta/10 rounded-full blur-3xl animate-pulse"
+          style={{ animationDelay: "1s" }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-violet/5 rounded-full blur-3xl animate-pulse"
+          style={{ animationDelay: "2s" }}
+        />
       </div>
 
       {/* Content */}
@@ -98,7 +104,8 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-xl md:text-2xl text-foreground/80 mb-8 max-w-2xl mx-auto leading-relaxed"
           >
-            We build custom AI solutions, stunning websites, and growth-driven digital experiences that help businesses thrive in the modern world.
+            We build custom AI solutions, stunning websites, and growth-driven
+            digital experiences that help businesses thrive in the modern world.
           </motion.p>
 
           {/* Email Capture Form */}
@@ -109,7 +116,10 @@ const Hero = () => {
             className="max-w-md mx-auto mb-6"
           >
             {!isSubmitted ? (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col sm:flex-row gap-4"
+              >
                 <div className="relative flex-1">
                   <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-foreground/50 w-5 h-5" />
                   <input

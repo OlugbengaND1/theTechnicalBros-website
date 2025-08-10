@@ -1,94 +1,94 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { 
-  Code2, 
-  Mail, 
-  Phone, 
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  Code2,
+  Mail,
+  Phone,
   MapPin,
   ArrowRight,
   Linkedin,
   Instagram,
   MessageCircle,
-  ExternalLink
-} from 'lucide-react';
+  ExternalLink,
+} from "lucide-react";
 
 const Footer = () => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    
+
     // Simulate subscription
     setIsSubscribed(true);
-    setEmail('');
+    setEmail("");
     setTimeout(() => setIsSubscribed(false), 3000);
   };
 
   const footerLinks = {
     services: [
-      { name: 'Custom AI Solutions', href: '#services' },
-      { name: 'Website Development', href: '#services' },
-      { name: 'Digital Marketing', href: '#services' },
-      { name: 'Data Analytics', href: '#services' },
-      { name: 'AI Tools & Apps', href: '#tools' },
-      { name: 'Training Programs', href: '#training' }
+      { name: "Custom AI Solutions", href: "#services" },
+      { name: "Website Development", href: "#services" },
+      { name: "Digital Marketing", href: "#services" },
+      { name: "Data Analytics", href: "#services" },
+      { name: "AI Tools & Apps", href: "#tools" },
+      { name: "Training Programs", href: "#training" },
     ],
     company: [
-      { name: 'About Us', href: '/about' },
-      { name: 'Our Team', href: '/team' },
-      { name: 'Careers', href: '#jobs' },
-      { name: 'Blog', href: '/blog' },
-      { name: 'Case Studies', href: '#portfolio' },
-      { name: 'Contact', href: '#contact' }
+      { name: "About Us", href: "/about" },
+      { name: "Our Team", href: "/team" },
+      { name: "Careers", href: "#jobs" },
+      { name: "Blog", href: "/blog" },
+      { name: "Case Studies", href: "#portfolio" },
+      { name: "Contact", href: "#contact" },
     ],
     resources: [
-      { name: 'Documentation', href: '/docs' },
-      { name: 'API Reference', href: '/api' },
-      { name: 'Support Center', href: '/support' },
-      { name: 'Community', href: '/community' },
-      { name: 'Webinars', href: '#training' },
-      { name: 'Downloads', href: '/downloads' }
+      { name: "Documentation", href: "/docs" },
+      { name: "API Reference", href: "/api" },
+      { name: "Support Center", href: "/support" },
+      { name: "Community", href: "/community" },
+      { name: "Webinars", href: "#training" },
+      { name: "Downloads", href: "/downloads" },
     ],
     legal: [
-      { name: 'Privacy Policy', href: '/privacy' },
-      { name: 'Terms of Service', href: '/terms' },
-      { name: 'Cookie Policy', href: '/cookies' },
-      { name: 'GDPR', href: '/gdpr' },
-      { name: 'Refund Policy', href: '/refunds' },
-      { name: 'SLA', href: '/sla' }
-    ]
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
+      { name: "Cookie Policy", href: "/cookies" },
+      { name: "GDPR", href: "/gdpr" },
+      { name: "Refund Policy", href: "/refunds" },
+      { name: "SLA", href: "/sla" },
+    ],
   };
 
   const socialLinks = [
     {
-      name: 'LinkedIn',
+      name: "LinkedIn",
       icon: Linkedin,
-      url: 'https://linkedin.com/company/thetechnicalbros',
-      color: 'hover:text-blue-500'
+      url: "https://linkedin.com/company/thetechnicalbros",
+      color: "hover:text-blue-500",
     },
     {
-      name: 'Instagram',
+      name: "Instagram",
       icon: Instagram,
-      url: 'https://instagram.com/thetechnicalbros',
-      color: 'hover:text-pink-500'
+      url: "https://instagram.com/thetechnicalbros",
+      color: "hover:text-pink-500",
     },
     {
-      name: 'WhatsApp',
+      name: "WhatsApp",
       icon: MessageCircle,
-      url: 'https://wa.me/2349035866010',
-      color: 'hover:text-green-500'
-    }
+      url: "https://wa.me/2349035866010",
+      color: "hover:text-green-500",
+    },
   ];
 
   const scrollToSection = (href: string, e: React.MouseEvent) => {
-    if (href.startsWith('#')) {
+    if (href.startsWith("#")) {
       e.preventDefault();
       const element = document.querySelector(href);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
@@ -109,22 +109,23 @@ const Footer = () => {
                 TheTechnicalBros
               </span>
             </Link>
-            
+
             <p className="text-foreground/70 leading-relaxed mb-6 max-w-md">
-              Transforming ideas into digital excellence through innovative AI solutions, 
-              stunning websites, and growth-driven strategies that help businesses thrive.
+              Transforming ideas into digital excellence through innovative AI
+              solutions, stunning websites, and growth-driven strategies that
+              help businesses thrive.
             </p>
 
             {/* Contact Info */}
             <div className="space-y-3 mb-6">
-              <a 
+              <a
                 href="mailto:info@thetechnicalbros.com"
                 className="flex items-center text-foreground/70 hover:text-brand-violet transition-colors duration-200"
               >
                 <Mail className="w-4 h-4 mr-3" />
                 info@thetechnicalbros.com
               </a>
-              <a 
+              <a
                 href="tel:+2349035866010"
                 className="flex items-center text-foreground/70 hover:text-brand-violet transition-colors duration-200"
               >
@@ -226,13 +227,17 @@ const Footer = () => {
             <div className="lg:flex-1 lg:mr-8">
               <h3 className="text-xl font-semibold mb-2">Stay updated</h3>
               <p className="text-foreground/70 text-sm">
-                Get the latest insights on AI, web development, and digital marketing delivered to your inbox.
+                Get the latest insights on AI, web development, and digital
+                marketing delivered to your inbox.
               </p>
             </div>
-            
+
             <div className="mt-6 lg:mt-0 lg:flex-shrink-0">
               {!isSubscribed ? (
-                <form onSubmit={handleNewsletterSubmit} className="flex max-w-md mx-auto lg:mx-0">
+                <form
+                  onSubmit={handleNewsletterSubmit}
+                  className="flex max-w-md mx-auto lg:mx-0"
+                >
                   <input
                     type="email"
                     value={email}
@@ -275,7 +280,7 @@ const Footer = () => {
             <div className="text-sm text-foreground/60">
               © 2024 TheTechnicalBros. All rights reserved.
             </div>
-            
+
             {/* Legal Links */}
             <div className="flex items-center space-x-6">
               {footerLinks.legal.slice(0, 3).map((link, index) => (

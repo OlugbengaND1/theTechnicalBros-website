@@ -22,26 +22,26 @@ const queryClient = new QueryClient({
 const AppContent = () => {
   useEffect(() => {
     // Add reduced motion support for accessibility
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const handleChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
-        document.documentElement.classList.add('reduce-motion');
+        document.documentElement.classList.add("reduce-motion");
       } else {
-        document.documentElement.classList.remove('reduce-motion');
+        document.documentElement.classList.remove("reduce-motion");
       }
     };
 
     // Set initial state
     if (mediaQuery.matches) {
-      document.documentElement.classList.add('reduce-motion');
+      document.documentElement.classList.add("reduce-motion");
     }
 
     // Listen for changes
-    mediaQuery.addEventListener('change', handleChange);
+    mediaQuery.addEventListener("change", handleChange);
 
     return () => {
-      mediaQuery.removeEventListener('change', handleChange);
+      mediaQuery.removeEventListener("change", handleChange);
     };
   }, []);
 

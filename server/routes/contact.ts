@@ -7,7 +7,7 @@ const ContactFormSchema = z.object({
   email: z.string().email("Invalid email address"),
   company: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
-  service: z.string().optional()
+  service: z.string().optional(),
 });
 
 export interface ContactFormData {
@@ -28,12 +28,12 @@ export const handleContactForm: RequestHandler = async (req, res) => {
   try {
     // Validate the request body
     const validationResult = ContactFormSchema.safeParse(req.body);
-    
+
     if (!validationResult.success) {
       res.status(400).json({
         success: false,
         message: "Invalid form data",
-        errors: validationResult.error.errors
+        errors: validationResult.error.errors,
       });
       return;
     }
@@ -44,7 +44,7 @@ export const handleContactForm: RequestHandler = async (req, res) => {
     if (req.body.honeypot && req.body.honeypot.length > 0) {
       res.status(400).json({
         success: false,
-        message: "Spam detected"
+        message: "Spam detected",
       });
       return;
     }
@@ -56,35 +56,35 @@ export const handleContactForm: RequestHandler = async (req, res) => {
     // 4. Log for analytics
 
     // For now, we'll simulate a successful submission
-    console.log('Contact form submission:', {
+    console.log("Contact form submission:", {
       name: formData.name,
       email: formData.email,
       company: formData.company,
       service: formData.service,
-      message: formData.message.substring(0, 100) + '...',
-      timestamp: new Date().toISOString()
+      message: formData.message.substring(0, 100) + "...",
+      timestamp: new Date().toISOString(),
     });
 
     // Generate a simple submission ID
     const submissionId = `contact_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
     // Simulate email sending delay
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     const response: ContactResponse = {
       success: true,
-      message: "Thank you for your message! We'll get back to you within 24 hours.",
-      id: submissionId
+      message:
+        "Thank you for your message! We'll get back to you within 24 hours.",
+      id: submissionId,
     };
 
     res.status(200).json(response);
-
   } catch (error) {
-    console.error('Contact form error:', error);
-    
+    console.error("Contact form error:", error);
+
     res.status(500).json({
       success: false,
-      message: "Something went wrong. Please try again later."
+      message: "Something went wrong. Please try again later.",
     });
   }
 };
@@ -93,15 +93,15 @@ export const handleContactForm: RequestHandler = async (req, res) => {
 export const handleEmailCapture: RequestHandler = async (req, res) => {
   try {
     const emailSchema = z.object({
-      email: z.string().email("Invalid email address")
+      email: z.string().email("Invalid email address"),
     });
 
     const validationResult = emailSchema.safeParse(req.body);
-    
+
     if (!validationResult.success) {
       res.status(400).json({
         success: false,
-        message: "Invalid email address"
+        message: "Invalid email address",
       });
       return;
     }
@@ -112,34 +112,33 @@ export const handleEmailCapture: RequestHandler = async (req, res) => {
     if (req.body.honeypot && req.body.honeypot.length > 0) {
       res.status(400).json({
         success: false,
-        message: "Spam detected"
+        message: "Spam detected",
       });
       return;
     }
 
     // Log the email capture
-    console.log('Email capture:', {
+    console.log("Email capture:", {
       email,
-      source: req.body.source || 'hero',
-      timestamp: new Date().toISOString()
+      source: req.body.source || "hero",
+      timestamp: new Date().toISOString(),
     });
 
     // In a real application, you would add to mailing list
     // (Mailchimp, ConvertKit, etc.)
 
-    await new Promise(resolve => setTimeout(resolve, 300));
+    await new Promise((resolve) => setTimeout(resolve, 300));
 
     res.status(200).json({
       success: true,
-      message: "Thanks! We'll be in touch soon."
+      message: "Thanks! We'll be in touch soon.",
     });
-
   } catch (error) {
-    console.error('Email capture error:', error);
-    
+    console.error("Email capture error:", error);
+
     res.status(500).json({
       success: false,
-      message: "Something went wrong. Please try again."
+      message: "Something went wrong. Please try again.",
     });
   }
 };

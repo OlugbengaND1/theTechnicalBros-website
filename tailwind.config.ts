@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ["Inter", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -69,8 +69,9 @@ export default {
         },
       },
       backgroundImage: {
-        'gradient-brand': 'linear-gradient(135deg, hsl(var(--brand-indigo)), hsl(var(--brand-violet)), hsl(var(--brand-magenta)))',
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        "gradient-brand":
+          "linear-gradient(135deg, hsl(var(--brand-indigo)), hsl(var(--brand-violet)), hsl(var(--brand-magenta)))",
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
       },
       borderRadius: {
         lg: "var(--radius)",
