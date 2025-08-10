@@ -100,14 +100,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center space-x-3 mb-6">
+            <Link to="/" className="flex items-center mb-6">
               <div className="relative">
-                <Code2 className="h-8 w-8 text-brand-violet" />
-                <div className="absolute inset-0 bg-brand-violet/20 rounded-full blur-lg" />
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F316c43fec8d841c8bea4daed03b1807c%2F05186b9d795f44b692784071b0ed1859?format=webp&width=800"
+                  alt="TheTechnicalBros Logo"
+                  className="h-10 w-auto"
+                />
               </div>
-              <span className="text-xl font-bold text-gradient">
-                TheTechnicalBros
-              </span>
             </Link>
 
             <p className="text-foreground/70 leading-relaxed mb-6 max-w-md">
