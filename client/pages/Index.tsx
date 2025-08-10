@@ -1,62 +1,108 @@
-import { DemoResponse } from "@shared/api";
-import { useEffect, useState } from "react";
+import { useEffect } from 'react';
+import Header from '../components/Header';
+import Hero from '../components/Hero';
+import Services from '../components/Services';
+import Portfolio from '../components/Portfolio';
+import TrainingJobs from '../components/TrainingJobs';
+import AITools from '../components/AITools';
+import Contact from '../components/Contact';
+import Footer from '../components/Footer';
 
-export default function Index() {
-  const [exampleFromServer, setExampleFromServer] = useState("");
-  // Fetch users on component mount
+const Index = () => {
   useEffect(() => {
-    fetchDemo();
+    // Set dark mode as default
+    document.documentElement.classList.add('dark');
+    
+    // Update document title and meta description
+    document.title = 'TheTechnicalBros | AI Solutions, Web Development & Digital Marketing';
+    
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Transform your business with custom AI solutions, stunning websites, and growth-driven digital marketing. Trusted by 50+ clients worldwide.');
+    } else {
+      const newMeta = document.createElement('meta');
+      newMeta.name = 'description';
+      newMeta.content = 'Transform your business with custom AI solutions, stunning websites, and growth-driven digital marketing. Trusted by 50+ clients worldwide.';
+      document.head.appendChild(newMeta);
+    }
+
+    // Add JSON-LD structured data
+    const jsonLD = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TheTechnicalBros",
+      "url": "https://thetechnicalbros.com",
+      "logo": "https://thetechnicalbros.com/logo.png",
+      "description": "Custom AI solutions, web development, and digital marketing services",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+234-903-586-6010",
+        "contactType": "customer service",
+        "email": "info@thetechnicalbros.com"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lagos",
+        "addressCountry": "Nigeria"
+      },
+      "sameAs": [
+        "https://linkedin.com/company/thetechnicalbros",
+        "https://instagram.com/thetechnicalbros"
+      ],
+      "service": [
+        {
+          "@type": "Service",
+          "name": "Custom AI Solutions",
+          "description": "AI agents, automation, and intelligent systems"
+        },
+        {
+          "@type": "Service",
+          "name": "Website Development",
+          "description": "Responsive, SEO-ready websites"
+        },
+        {
+          "@type": "Service",
+          "name": "Digital Marketing",
+          "description": "Paid ads, content strategy, and brand development"
+        }
+      ]
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLD);
+    document.head.appendChild(script);
+
+    // Cleanup function
+    return () => {
+      document.head.removeChild(script);
+    };
   }, []);
 
-  // Example of how to fetch data from the server (if needed)
-  const fetchDemo = async () => {
-    try {
-      const response = await fetch("/api/demo");
-      const data = (await response.json()) as DemoResponse;
-      setExampleFromServer(data.message);
-    } catch (error) {
-      console.error("Error fetching hello:", error);
-    }
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-      <div className="text-center">
-        {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-        <h1 className="text-2xl font-semibold text-slate-800 flex items-center justify-center gap-3">
-          <svg
-            className="animate-spin h-8 w-8 text-slate-400"
-            viewBox="0 0 50 50"
-          >
-            <circle
-              className="opacity-30"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              className="text-slate-600"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray="100"
-              strokeDashoffset="75"
-            />
-          </svg>
-          Generating your app...
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-md">
-          Watch the chat on the left for updates that might need your attention
-          to finish generating
-        </p>
-        <p className="mt-4 hidden max-w-md">{exampleFromServer}</p>
+    <main className="min-h-screen bg-background">
+      {/* Skip to content link for accessibility */}
+      <a 
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 bg-brand-violet text-white px-4 py-2 rounded-lg"
+      >
+        Skip to main content
+      </a>
+      
+      <Header />
+      
+      <div id="main-content">
+        <Hero />
+        <Services />
+        <Portfolio />
+        <AITools />
+        <TrainingJobs />
+        <Contact />
       </div>
-    </div>
+      
+      <Footer />
+    </main>
   );
-}
+};
+
+export default Index;
