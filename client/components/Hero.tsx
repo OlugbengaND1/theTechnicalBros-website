@@ -41,7 +41,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-dark via-brand-dark to-background">
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/50">
         {/* Animated particles */}
         <div className="absolute inset-0">
           {[...Array(50)].map((_, i) => (
