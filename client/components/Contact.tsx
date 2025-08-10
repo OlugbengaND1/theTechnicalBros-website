@@ -33,18 +33,33 @@ const Contact = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitted(true);
-      setIsLoading(false);
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        message: '',
-        service: 'general'
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
-    }, 1000);
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          message: '',
+          service: 'general'
+        });
+      } else {
+        const errorData = await response.json();
+        console.error('Contact form submission failed:', errorData);
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const contactInfo = [
