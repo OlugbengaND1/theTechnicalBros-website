@@ -10,52 +10,52 @@
    * All colors expressed as HSL values for Tailwind compatibility
    */
   :root {
-    /* Base dark theme - default for TheTechnicalBros */
-    --background: 216 50% 6%;
-    --foreground: 0 0% 98%;
+    /* Base bright theme - default for TheTechnicalBros */
+    --background: 48 8% 87%;
+    --foreground: 220 15% 15%;
 
-    --card: 220 39% 11%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 95%;
+    --card-foreground: 220 15% 15%;
 
-    --popover: 220 39% 11%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 95%;
+    --popover-foreground: 220 15% 15%;
 
-    --primary: 265 95% 70%;
+    --primary: 265 95% 60%;
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 220 39% 11%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 220 15% 15%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 0 0% 88%;
+    --muted-foreground: 220 10% 40%;
 
-    --accent: 217 33% 17%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 220 15% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 265 95% 70%;
+    --border: 0 0% 82%;
+    --input: 0 0% 92%;
+    --ring: 265 95% 60%;
 
     --radius: 0.75rem;
 
-    /* TheTechnicalBros Brand Colors */
-    --brand-dark: 216 50% 6%;
-    --brand-indigo: 239 84% 67%;
-    --brand-violet: 265 95% 70%;
-    --brand-magenta: 300 100% 70%;
+    /* TheTechnicalBros Brand Colors - adjusted for light theme */
+    --brand-dark: 48 8% 87%;
+    --brand-indigo: 239 84% 55%;
+    --brand-violet: 265 95% 60%;
+    --brand-magenta: 300 100% 60%;
 
     /* Sidebar colors */
-    --sidebar-background: 220 39% 11%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 265 95% 70%;
+    --sidebar-background: 0 0% 95%;
+    --sidebar-foreground: 220 15% 15%;
+    --sidebar-primary: 265 95% 60%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 265 95% 70%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 0 0% 82%;
+    --sidebar-ring: 265 95% 60%;
   }
 
   .light {
