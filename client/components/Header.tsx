@@ -50,14 +50,14 @@ const Header = () => {
       <div className="container mx-auto container-padding">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
+          <Link to="/" className="flex items-center group">
             <div className="relative">
-              <Code2 className="h-8 w-8 text-brand-violet transition-transform duration-300 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-brand-violet/20 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F316c43fec8d841c8bea4daed03b1807c%2F05186b9d795f44b692784071b0ed1859?format=webp&width=800"
+                alt="TheTechnicalBros Logo"
+                className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <span className="text-xl font-bold text-gradient hidden sm:block">
-              TheTechnicalBros
-            </span>
           </Link>
 
           {/* Desktop Navigation */}
