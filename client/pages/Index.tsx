@@ -10,8 +10,8 @@ import Footer from "../components/Footer";
 
 const Index = () => {
   useEffect(() => {
-    // Set dark mode as default
-    document.documentElement.classList.add("dark");
+    // Remove any existing theme classes to use default bright theme
+    document.documentElement.classList.remove("dark", "light");
 
     // Update document title and meta description
     document.title =
