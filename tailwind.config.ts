@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,6 +60,17 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // TheTechnicalBros brand colors
+        brand: {
+          dark: "hsl(var(--brand-dark))",
+          indigo: "hsl(var(--brand-indigo))",
+          violet: "hsl(var(--brand-violet))",
+          magenta: "hsl(var(--brand-magenta))",
+        },
+      },
+      backgroundImage: {
+        'gradient-brand': 'linear-gradient(135deg, hsl(var(--brand-indigo)), hsl(var(--brand-violet)), hsl(var(--brand-magenta)))',
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
       },
       borderRadius: {
         lg: "var(--radius)",
