@@ -54,7 +54,7 @@ const Hero = () => {
               }}
               animate={{
                 y: [0, -100, 0],
-                opacity: [0.3, 1, 0.3],
+                opacity: [0.4, 0.8, 0.4],
               }}
               transition={{
                 duration: 3 + Math.random() * 2,
