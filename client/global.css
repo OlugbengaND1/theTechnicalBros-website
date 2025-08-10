@@ -41,11 +41,11 @@
 
     --radius: 0.75rem;
 
-    /* TheTechnicalBros Brand Colors - adjusted for light theme */
+    /* TheTechnicalBros Brand Colors - blue gradient theme */
     --brand-dark: 48 8% 87%;
-    --brand-indigo: 239 84% 55%;
-    --brand-violet: 265 95% 60%;
-    --brand-magenta: 300 100% 60%;
+    --brand-indigo: 211 64% 55%;
+    --brand-violet: 211 64% 65%;
+    --brand-magenta: 211 64% 75%;
 
     /* Sidebar colors */
     --sidebar-background: 0 0% 95%;
