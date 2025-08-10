@@ -12,13 +12,30 @@ const Hero = () => {
     if (!email) return;
 
     setIsLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitted(true);
+
+    try {
+      const response = await fetch('/api/email-capture', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          source: 'hero'
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setEmail('');
+      } else {
+        console.error('Email capture failed');
+      }
+    } catch (error) {
+      console.error('Email capture error:', error);
+    } finally {
       setIsLoading(false);
-      setEmail('');
-    }, 1000);
+    }
   };
 
   return (
