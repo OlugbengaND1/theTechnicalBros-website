@@ -2,6 +2,18 @@ import { RequestHandler } from "express";
 import { z } from "zod";
 import nodemailer from "nodemailer";
 
+// Email transporter configuration
+const createTransporter = () => {
+  // Using Gmail SMTP (you can change this to any email service)
+  return nodemailer.createTransporter({
+    service: 'gmail',
+    auth: {
+      user: process.env.SMTP_USER || 'your-email@gmail.com',
+      pass: process.env.SMTP_PASS || 'your-app-password'
+    }
+  });
+};
+
 // Validation schema for contact form
 const ContactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
