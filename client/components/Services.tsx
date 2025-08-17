@@ -225,6 +225,7 @@ const Services = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => setShowForm(true)}
             className="btn-gradient inline-flex items-center space-x-2"
           >
             <span>Get Started Today</span>
