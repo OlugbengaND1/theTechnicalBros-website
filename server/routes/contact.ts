@@ -4,9 +4,9 @@ import nodemailer from "nodemailer";
 
 // Email transporter configuration
 const createTransporter = () => {
-  // Configure SMTP settings for custom email service
+  // Configure SMTP settings for Zoho Mail
   return nodemailer.createTransporter({
-    host: 'smtp.office365.com', // Common for custom domains hosted on Microsoft
+    host: 'smtp.zoho.com',
     port: 587,
     secure: false, // true for 465, false for other ports
     auth: {
@@ -14,7 +14,7 @@ const createTransporter = () => {
       pass: process.env.SMTP_PASS || 'Paparaze@24'
     },
     tls: {
-      ciphers: 'SSLv3'
+      rejectUnauthorized: false
     }
   });
 };
