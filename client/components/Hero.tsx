@@ -1,41 +1,31 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronRight, Mail, CheckCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 const Hero = () => {
-  const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
 
-    setIsLoading(true);
+    let baseMessage =
+      "Hi, please, I will like to know more of your services. I am reaching out from your website thetechnicalbros.com";
+    let userMessage = message.trim();
 
-    try {
-      const response = await fetch("/api/email-capture", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          source: "hero",
-        }),
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        setEmail("");
-      } else {
-        console.error("Email capture failed");
-      }
-    } catch (error) {
-      console.error("Email capture error:", error);
-    } finally {
-      setIsLoading(false);
+    // Append user message if they typed something
+    let finalMessage = baseMessage;
+    if (userMessage) {
+      finalMessage += "\n\nUser says: " + userMessage;
     }
+
+    // Encode message for URL
+    let encodedMessage = encodeURIComponent(finalMessage);
+
+    // WhatsApp link
+    let whatsappUrl = "https://wa.me/2349035866010?text=" + encodedMessage;
+
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, "_blank");
   };
 
   return (
@@ -90,7 +80,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-6"
+            className="mb-6 pt-16 md:pt-20"
           >
             <span className="text-gradient">Transforming Ideas</span>
             <br />
@@ -108,65 +98,45 @@ const Hero = () => {
             digital experiences that help businesses thrive in the modern world.
           </motion.p>
 
-          {/* Email Capture Form */}
+          {/* WhatsApp Contact Form */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
             className="max-w-md mx-auto mb-6"
           >
-            {!isSubmitted ? (
-              <form
-                onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row gap-4"
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col sm:flex-row gap-4"
+            >
+              <div className="relative flex-1">
+                <input
+                  type="text"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Type your message here... (optional)"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground placeholder:text-foreground/50"
+                />
+              </div>
+              <motion.button
+                type="submit"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-gradient flex items-center justify-center space-x-2"
               >
-                <div className="relative flex-1">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-foreground/50 w-5 h-5" />
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="w-full pl-10 pr-4 py-3 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground placeholder:text-foreground/50"
-                    required
-                  />
-                </div>
-                <motion.button
-                  type="submit"
-                  disabled={isLoading}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="btn-gradient flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isLoading ? (
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <span>Let's Talk</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </>
-                  )}
-                </motion.button>
-              </form>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex items-center justify-center space-x-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg py-3 px-6"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Thanks! We'll be in touch soon.</span>
-              </motion.div>
-            )}
+                <span>Let's Talk</span>
+                <ChevronRight className="w-4 h-4" />
+              </motion.button>
+            </form>
 
             {/* Microcopy */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
-              className="text-sm text-foreground/60 mt-3"
+              className="text-sm text-foreground/60 mt-3 text-center"
             >
-              No spam — we'll only use this to follow up about your inquiry.
+              Click to continue the conversation on WhatsApp
             </motion.p>
           </motion.div>
 
@@ -189,26 +159,6 @@ const Hero = () => {
               <div className="text-3xl font-bold text-gradient mb-2">24/7</div>
               <div className="text-foreground/60">Support Available</div>
             </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-1 h-3 bg-brand-violet rounded-full mt-2"
-            />
           </motion.div>
         </motion.div>
       </div>

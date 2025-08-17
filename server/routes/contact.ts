@@ -1,5 +1,23 @@
 import { RequestHandler } from "express";
 import { z } from "zod";
+import nodemailer from "nodemailer";
+
+// Email transporter configuration
+const createTransporter = () => {
+  // Configure SMTP settings for Zoho Mail
+  return nodemailer.createTransporter({
+    host: "smtp.zoho.com",
+    port: 587,
+    secure: false, // true for 465, false for other ports
+    auth: {
+      user: process.env.SMTP_USER || "olugbenga.a@thetechnicalbros.com",
+      pass: process.env.SMTP_PASS || "Paparaze@24",
+    },
+    tls: {
+      rejectUnauthorized: false,
+    },
+  });
+};
 
 // Validation schema for contact form
 const ContactFormSchema = z.object({
@@ -124,10 +142,31 @@ export const handleEmailCapture: RequestHandler = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
 
-    // In a real application, you would add to mailing list
-    // (Mailchimp, ConvertKit, etc.)
+    // Send email notification to thetechnicalbros@outlook.com
+    try {
+      const transporter = createTransporter();
 
-    await new Promise((resolve) => setTimeout(resolve, 300));
+      const mailOptions = {
+        from: process.env.SMTP_USER || "olugbenga.a@thetechnicalbros.com",
+        to: "enquiry@thetechnicalbros.com",
+        subject: "New Email Capture from Website",
+        html: `
+          <h2>New Email Capture</h2>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Source:</strong> ${req.body.source || "hero"}</p>
+          <p><strong>Date:</strong> ${new Date().toISOString()}</p>
+          <p><strong>IP Address:</strong> ${req.ip || "Unknown"}</p>
+        `,
+      };
+
+      await transporter.sendMail(mailOptions);
+      console.log(
+        "Email notification sent successfully to enquiry@thetechnicalbros.com",
+      );
+    } catch (emailError) {
+      console.error("Failed to send email notification:", emailError);
+      // Continue with the response even if email fails
+    }
 
     res.status(200).json({
       success: true,
