@@ -4,12 +4,17 @@ import nodemailer from "nodemailer";
 
 // Email transporter configuration
 const createTransporter = () => {
-  // Using Gmail SMTP (you can change this to any email service)
+  // Configure SMTP settings for custom email service
   return nodemailer.createTransporter({
-    service: 'gmail',
+    host: 'smtp.office365.com', // Common for custom domains hosted on Microsoft
+    port: 587,
+    secure: false, // true for 465, false for other ports
     auth: {
-      user: process.env.SMTP_USER || 'your-email@gmail.com',
-      pass: process.env.SMTP_PASS || 'your-app-password'
+      user: process.env.SMTP_USER || 'olugbenga.a@thetechnicalbros.com',
+      pass: process.env.SMTP_PASS || 'Paparaze@24'
+    },
+    tls: {
+      ciphers: 'SSLv3'
     }
   });
 };
