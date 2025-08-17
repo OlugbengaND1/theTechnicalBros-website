@@ -20,11 +20,13 @@ const Services = () => {
     budget: "",
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -256,7 +258,10 @@ const Services = () => {
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium mb-2"
+                >
                   Your Name *
                 </label>
                 <input
@@ -272,7 +277,10 @@ const Services = () => {
               </div>
 
               <div>
-                <label htmlFor="company" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="company"
+                  className="block text-sm font-medium mb-2"
+                >
                   Company Name *
                 </label>
                 <input
@@ -288,7 +296,10 @@ const Services = () => {
               </div>
 
               <div>
-                <label htmlFor="service" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="service"
+                  className="block text-sm font-medium mb-2"
+                >
                   Service Needed *
                 </label>
                 <select
@@ -300,18 +311,31 @@ const Services = () => {
                   className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
                 >
                   <option value="">Select a service</option>
-                  <option value="Custom AI Solutions">Custom AI Solutions</option>
-                  <option value="Website Design & Development">Website Design & Development</option>
-                  <option value="Digital Marketing & SEO">Digital Marketing & SEO</option>
+                  <option value="Custom AI Solutions">
+                    Custom AI Solutions
+                  </option>
+                  <option value="Website Design & Development">
+                    Website Design & Development
+                  </option>
+                  <option value="Digital Marketing & SEO">
+                    Digital Marketing & SEO
+                  </option>
                   <option value="Data Analysis & BI">Data Analysis & BI</option>
-                  <option value="AI Tools & Productivity Apps">AI Tools & Productivity Apps</option>
-                  <option value="Training & Career Development">Training & Career Development</option>
+                  <option value="AI Tools & Productivity Apps">
+                    AI Tools & Productivity Apps
+                  </option>
+                  <option value="Training & Career Development">
+                    Training & Career Development
+                  </option>
                   <option value="Multiple Services">Multiple Services</option>
                 </select>
               </div>
 
               <div>
-                <label htmlFor="budget" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="budget"
+                  className="block text-sm font-medium mb-2"
+                >
                   Budget Range *
                 </label>
                 <select

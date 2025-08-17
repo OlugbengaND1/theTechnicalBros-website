@@ -8,7 +8,8 @@ const Hero = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    let baseMessage = "Hi, please, I will like to know more of your services. I am reaching out from your website thetechnicalbros.com";
+    let baseMessage =
+      "Hi, please, I will like to know more of your services. I am reaching out from your website thetechnicalbros.com";
     let userMessage = message.trim();
 
     // Append user message if they typed something
@@ -160,7 +161,6 @@ const Hero = () => {
             </div>
           </motion.div>
         </motion.div>
-
       </div>
     </section>
   );
