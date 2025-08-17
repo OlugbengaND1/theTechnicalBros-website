@@ -160,7 +160,7 @@ export const handleEmailCapture: RequestHandler = async (req, res) => {
       };
 
       await transporter.sendMail(mailOptions);
-      console.log('Email notification sent successfully to olugbenga.a@thetechnicalbros.com');
+      console.log('Email notification sent successfully to enquiry@thetechnicalbros.com');
     } catch (emailError) {
       console.error('Failed to send email notification:', emailError);
       // Continue with the response even if email fails
