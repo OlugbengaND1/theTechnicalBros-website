@@ -137,10 +137,29 @@ export const handleEmailCapture: RequestHandler = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
 
-    // In a real application, you would add to mailing list
-    // (Mailchimp, ConvertKit, etc.)
+    // Send email notification to thetechnicalbros@outlook.com
+    try {
+      const transporter = createTransporter();
 
-    await new Promise((resolve) => setTimeout(resolve, 300));
+      const mailOptions = {
+        from: process.env.SMTP_USER || 'your-email@gmail.com',
+        to: 'thetechnicalbros@outlook.com',
+        subject: 'New Email Capture from Website',
+        html: `
+          <h2>New Email Capture</h2>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Source:</strong> ${req.body.source || "hero"}</p>
+          <p><strong>Date:</strong> ${new Date().toISOString()}</p>
+          <p><strong>IP Address:</strong> ${req.ip || 'Unknown'}</p>
+        `
+      };
+
+      await transporter.sendMail(mailOptions);
+      console.log('Email notification sent successfully to thetechnicalbros@outlook.com');
+    } catch (emailError) {
+      console.error('Failed to send email notification:', emailError);
+      // Continue with the response even if email fails
+    }
 
     res.status(200).json({
       success: true,
