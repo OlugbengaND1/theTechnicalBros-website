@@ -323,7 +323,8 @@ const Services = () => {
                   className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
                 >
                   <option value="">Select budget range</option>
-                  <option value="Less than $1,000">Less than $1,000</option>
+                  <option value="Less than $200">Less than $200</option>
+                  <option value="$200 - $1,000">$200 - $1,000</option>
                   <option value="$1,000 - $5,000">$1,000 - $5,000</option>
                   <option value="$5,000 - $10,000">$5,000 - $10,000</option>
                   <option value="$10,000 - $25,000">$10,000 - $25,000</option>
