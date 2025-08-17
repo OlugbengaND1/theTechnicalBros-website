@@ -113,7 +113,7 @@ const Hero = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Type your message here... (optional)"
-                  rows={4}
+                  rows={2}
                   className="w-full px-4 py-3 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground placeholder:text-foreground/50 resize-none"
                 />
               </div>
