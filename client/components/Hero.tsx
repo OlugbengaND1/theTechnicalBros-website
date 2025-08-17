@@ -3,39 +3,28 @@ import { motion } from "framer-motion";
 import { ChevronRight, Mail, CheckCircle } from "lucide-react";
 
 const Hero = () => {
-  const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
 
-    setIsLoading(true);
+    let baseMessage = "Hi, please, I will like to know more of your services. I am reaching out from your website thetechnicalbros.com";
+    let userMessage = message.trim();
 
-    try {
-      const response = await fetch("/api/email-capture", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          source: "hero",
-        }),
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        setEmail("");
-      } else {
-        console.error("Email capture failed");
-      }
-    } catch (error) {
-      console.error("Email capture error:", error);
-    } finally {
-      setIsLoading(false);
+    // Append user message if they typed something
+    let finalMessage = baseMessage;
+    if (userMessage) {
+      finalMessage += "\n\nUser says: " + userMessage;
     }
+
+    // Encode message for URL
+    let encodedMessage = encodeURIComponent(finalMessage);
+
+    // WhatsApp link
+    let whatsappUrl = "https://wa.me/2349035866010?text=" + encodedMessage;
+
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, "_blank");
   };
 
   return (
