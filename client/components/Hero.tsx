@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronRight, Mail, CheckCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 const Hero = () => {
   const [message, setMessage] = useState("");
