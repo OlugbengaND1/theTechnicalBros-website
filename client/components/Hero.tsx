@@ -90,7 +90,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-6"
+            className="mb-6 pt-16 md:pt-20"
           >
             <span className="text-gradient">Transforming Ideas</span>
             <br />
