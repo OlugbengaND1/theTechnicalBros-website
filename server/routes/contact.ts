@@ -148,7 +148,7 @@ export const handleEmailCapture: RequestHandler = async (req, res) => {
 
       const mailOptions = {
         from: process.env.SMTP_USER || 'olugbenga.a@thetechnicalbros.com',
-        to: 'thetechnicalbros@outlook.com',
+        to: 'olugbenga.a@thetechnicalbros.com',
         subject: 'New Email Capture from Website',
         html: `
           <h2>New Email Capture</h2>
