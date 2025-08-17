@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import {
   Brain,
   Globe,
@@ -7,9 +8,49 @@ import {
   Zap,
   Users,
   ArrowRight,
+  X,
 } from "lucide-react";
 
 const Services = () => {
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    service: "",
+    budget: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    let message = `Hi, I'm interested in your services! Here are my details:\n\n`;
+    message += `Name: ${formData.name}\n`;
+    message += `Company: ${formData.company}\n`;
+    message += `Service Needed: ${formData.service}\n`;
+    message += `Budget: ${formData.budget}\n\n`;
+    message += `I found you through your website thetechnicalbros.com`;
+
+    // Encode message for URL
+    let encodedMessage = encodeURIComponent(message);
+
+    // WhatsApp link
+    let whatsappUrl = "https://wa.me/2349035866010?text=" + encodedMessage;
+
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, "_blank");
+
+    // Close form and reset
+    setShowForm(false);
+    setFormData({ name: "", company: "", service: "", budget: "" });
+  };
   const services = [
     {
       icon: Brain,
