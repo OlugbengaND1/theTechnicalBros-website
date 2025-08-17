@@ -1,5 +1,6 @@
 import { RequestHandler } from "express";
 import { z } from "zod";
+import nodemailer from "nodemailer";
 
 // Validation schema for contact form
 const ContactFormSchema = z.object({
