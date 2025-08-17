@@ -106,15 +106,15 @@ const Hero = () => {
           >
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-4"
+              className="flex flex-col sm:flex-row gap-4"
             >
-              <div className="relative">
-                <textarea
+              <div className="relative flex-1">
+                <input
+                  type="text"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Type your message here... (optional)"
-                  rows={2}
-                  className="w-full px-4 py-3 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground placeholder:text-foreground/50 resize-none"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground placeholder:text-foreground/50"
                 />
               </div>
               <motion.button
