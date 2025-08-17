@@ -233,6 +233,121 @@ const Services = () => {
           </motion.button>
         </motion.div>
       </div>
+
+      {/* Popup Form */}
+      {showForm && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-card border border-border rounded-xl p-8 max-w-md w-full max-h-[90vh] overflow-y-auto"
+          >
+            {/* Header */}
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-semibold">Get Started Today</h3>
+              <button
+                onClick={() => setShowForm(false)}
+                className="text-foreground/50 hover:text-foreground transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium mb-2">
+                  Your Name *
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
+                  placeholder="Enter your full name"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="company" className="block text-sm font-medium mb-2">
+                  Company Name *
+                </label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  value={formData.company}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
+                  placeholder="Enter your company name"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="service" className="block text-sm font-medium mb-2">
+                  Service Needed *
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  value={formData.service}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
+                >
+                  <option value="">Select a service</option>
+                  <option value="Custom AI Solutions">Custom AI Solutions</option>
+                  <option value="Website Design & Development">Website Design & Development</option>
+                  <option value="Digital Marketing & SEO">Digital Marketing & SEO</option>
+                  <option value="Data Analysis & BI">Data Analysis & BI</option>
+                  <option value="AI Tools & Productivity Apps">AI Tools & Productivity Apps</option>
+                  <option value="Training & Career Development">Training & Career Development</option>
+                  <option value="Multiple Services">Multiple Services</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="budget" className="block text-sm font-medium mb-2">
+                  Budget Range *
+                </label>
+                <select
+                  id="budget"
+                  name="budget"
+                  value={formData.budget}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-violet text-foreground"
+                >
+                  <option value="">Select budget range</option>
+                  <option value="Less than $1,000">Less than $1,000</option>
+                  <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+                  <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                  <option value="$10,000 - $25,000">$10,000 - $25,000</option>
+                  <option value="$25,000+">$25,000+</option>
+                  <option value="Let's discuss">Let's discuss</option>
+                </select>
+              </div>
+
+              {/* Submit Button */}
+              <div className="pt-4">
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full btn-gradient flex items-center justify-center space-x-2"
+                >
+                  <span>Continue to WhatsApp</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 };
